@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Банкны систем</title>
+</head>
+<body>
+<script>
+  const PASSWORD = "123";
+  const Shimtgel = 100;
+  let uldegdel = 0;
+
+  function ask(text) {
+    const v = prompt(text);
+    if (v === null || v.trim() === "") return null;
+    return v.trim();
+  }
+  function readAmount(text) {
+    const v = ask(text);
+    if (v === null) {
+      alert("Алдаа: Хоосон утга оруулсан байна!");
+      return null;
+    }
+    const n = Number(v);
+    if (isNaN(n) || n <= 0) {
+      alert("Алдаа: Зөв тоон дүн оруулна уу!");
+      return null;
+    }
+    return n;
+  }
+
+  let ok = false;
+  while (!ok) {
+    const pw = ask("Нууц үгээ оруулна уу:");
+    if (pw === null) {
+      alert("Алдаа: Нууц үг хоосон байна!");
+    } else if (pw !== PASSWORD) {
+      alert("Нууц үг буруу байна. Дахин оролдоно уу!");
+    } else {
+      ok = true;
+    }
+  }
+
+  let running = true;
+  while (running) {
+    const songolt = ask(
+      "Сонголтоо оруулна уу:\n" +
+      "1 - Орлого оруулах\n" +
+      "2 - Зарлага гаргах\n" +
+      "3 - Дансны үлдэгдэл\n" +
+      "4 - Гарах"
+    );
+
+    if (songolt === null) {
+      alert("Алдаа: Хоосон утга оруулсан байна!");
+      continue;
+    }
+
+    switch (songolt) {
+      case "1": {
+        const mungundun = readAmount("Орлогын дүнгээ оруулна уу (₮):");
+        if (mungundun !== null) {
+          uldegdel += mungundun;
+          alert("Орлого амжилттай нэмэгдлээ: " + mungundun + " ₮\nҮлдэгдэл: " + uldegdel + " ₮");
+        }
+        break;
+      }
+      case "2": {
+        const mungundun = readAmount("Зарлагын дүнгээ оруулна уу (₮):\n(Шимтгэл: " + Shimtgel + " ₮)");
+        if (mungundun !== null) {
+          const total = mungundun + Shimtgel;
+          if (total > uldegdel) {
+            alert("Алдаа: Үлдэгдэл хүрэлцэхгүй байна!\n" +
+                  "Зарлага + шимтгэл: " + total + " ₮\nҮлдэгдэл: " + uldegdel + " ₮");
+          } else {
+            uldegdel -= total;
+            alert("Зарлага амжилттай: " + mungundun + " ₮\nШимтгэл: " + Shimtgel + " ₮\nҮлдэгдэл: " + uldegdel + " ₮");
+          }
+        }
+        break;
+      }
+      case "3":
+        alert("Дансны үлдэгдэл: " + uldegdel + " ₮");
+        break;
+      case "4":
+        alert("Баярлалаа! Системээс гарлаа.");
+        running = false;
+        break;
+      default:
+        alert("Алдаа: 1-4 хүртэлх сонголт оруулна уу!");
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Банкны систем</title>
+</head>
+<body>
+<script>
+  let balance = 0;
+  let pw = prompt("Нууц үгээ оруулна уу:");
+  while (pw != "123") {
+    alert("Нууц үг буруу эсвэл хоосон байна!");
+    pw = prompt("Нууц үгээ оруулна уу:");
+  }
+  let running = true;
+  while (running) {
+    let choice = prompt("1 - Орлого\n2 - Зарлага\n3 - Үлдэгдэл\n4 - Гарах");
+
+    if (!choice) {
+      alert("Алдаа: Хоосон утга оруулсан байна!");
+    } else if (choice == "1") {
+      let amount = prompt("Орлогын дүн:");
+      if (!amount) {
+        alert("Алдаа: Хоосон утга оруулсан байна!");
+      } else if (isNaN(amount) || amount <= 0) {
+        alert("Алдаа: Зөв тоо оруулна уу!");
+      } else {
+        balance = balance + Number(amount);
+        alert("Орлого нэмэгдлээ. Үлдэгдэл: " + balance + " ₮");
+      }
+    } else if (choice == "2") {
+      let amount = prompt("Зарлагын дүн (шимтгэл 100 ₮):");
+      if (!amount) {
+        alert("Алдаа: Хоосон утга оруулсан байна!");
+      } else if (isNaN(amount) || amount <= 0) {
+        alert("Алдаа: Зөв тоо оруулна уу!");
+      } else if (Number(amount) + 100 > balance) {
+        alert("Алдаа: Үлдэгдэл хүрэлцэхгүй байна! Үлдэгдэл: " + balance + " ₮");
+      } else {
+        balance = balance - Number(amount) - 100;
+        alert("Зарлага гарлаа. Үлдэгдэл: " + balance + " ₮");
+      }
+    } else if (choice == "3") {
+      alert("Дансны үлдэгдэл: " + balance + " ₮");
+    } else if (choice == "4") {
+      alert("Баяртай!");
+      running = false;
+    } else {
+      alert("Алдаа: 1-4 хүртэл сонгоно уу!");
+    }
+  }
+</script>
+</body>
+</html>
