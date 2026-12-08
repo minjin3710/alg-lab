@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let code =""
+        let uldegdel = 0
+        while(true){
+            let code=parseInt(prompt("Nuuts ugee oruulna uu?"))
+            if(code ==""){
+                alert("aldaa")
+            } else if(code!= "123"){
+                alert("code buruu bna")
+            }
+            if(code=="123"){
+                while(true){
+                    songolt = prompt("1.Orlogo 2.Zarlaga 3.Uldegdel 4.Garah")
+                    if(songolt == 1){
+                        let orlogo=parseInt(prompt("Orlogoo oruulna uu"))
+                        uldegdel+=orlogo
+                        alert(uldegdel)
+                    } else if(songolt == 3){
+                        alert(uldegdel)
+                    } else if(songolt == 2){
+                        let zarlaga=parseInt(prompt("zarlaga"))
+                        if(isNaN(zarlaga) || zarlaga<0 || zarlaga>uldegdel){
+                            alert("aldaa")
+                        } else {
+                        uldegdel-=(zarlaga+100)
+                        alert(uldegdel)
+                        }
+                    } else if (songolt==4){break;}
+                }
+            }
+        }
+    </script>
+    
+</body>
+</html>
